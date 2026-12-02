@@ -27,6 +27,38 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
+Interface Borrowable {
+
+}
+
+class Book implements Item, Borrowable {
+    - title : String
+    - catalogueNumber : String
+    + getTitle() : String
+    + getCatalogueNumber() : String
+}
+
+class DVD implements Item, Borrowable {
+    - title : String
+    - catalogueNumber : String
+    + getTitle() : String
+    + getCatalogueNumber() : String
+}
+
+
+
+class User {
+
+}
+
+class Member {
+
+}
+
+
+class Librarian {
+
+}
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
 
