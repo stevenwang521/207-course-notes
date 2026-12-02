@@ -76,9 +76,6 @@ public class OrderSummary {
     double tax = taxable * REGULAR_TAX;
     double total = taxable + tax;
 
-    // TODO (Extract Method, 13.2): everything from here down is one job —
-    //      formatting the report. Pull it out into its own well-named method
-    //      (and the per-item line into a second one).
     StringBuilder report = createReport(customer, itemNames, itemPrices, premiumCount, subtotal, discount, tax, total);
     return report.toString();
   }
