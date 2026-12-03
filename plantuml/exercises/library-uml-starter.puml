@@ -27,38 +27,65 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
+Borrowable <|-- Item
+
 Interface Borrowable {
-
-}
-
-class Book implements Item, Borrowable {
     - title : String
     - catalogueNumber : String
+    - loanPeriod : int
+    + getLoanPeriod() : int
     + getTitle() : String
     + getCatalogueNumber() : String
 }
 
-class DVD implements Item, Borrowable {
+class Book {
     - title : String
     - catalogueNumber : String
+    - loanPeriod : int
+    + getLoanPeriod() : int
     + getTitle() : String
     + getCatalogueNumber() : String
 }
 
+Borrowable <|.. Book
 
+class DVD {
+    - title : String
+    - catalogueNumber : String
+    - loanPeriod : int
+    + getLoanPeriod() : int
+    + getTitle() : String
+    + getCatalogueNumber() : String
+}
+
+Borrowable <|.. DVD
 
 class User {
-
+    - number : int
 }
 
 class Member {
-
+    - number : int
 }
 
+User <|-- Member
+Hold <|-- Member
 
 class Librarian {
-
+  - number : int
+  + addItem(item : Item)
+  + waiveFee(member : Member)
 }
+
+Member <|-- Librarian
+User <|-- Librarian
+
+class Hold {
+    - item : Item
+}
+
+Item <|-- Hold
+
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
 
