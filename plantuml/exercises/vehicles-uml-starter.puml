@@ -18,11 +18,6 @@ hide empty members
 '   Interface <|.. Class    ' realization:    Class implements Interface
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top.)
 
-Vehicle <|-- Car
-Chargeable <|.. ElectricCar
-Car <|-- ElectricCar
-
-
 interface Chargeable {
   + charge() : void
 }
@@ -30,7 +25,7 @@ interface Chargeable {
 abstract class Vehicle {
   # make : String
   + Vehicle(make : String)
-  + maxSpeed() : int
+  + {abstract} maxSpeed() : int
 }
 
 class Car {
@@ -44,5 +39,9 @@ class ElectricCar {
   + maxSpeed() : int
   + charge() : void
 }
+
+Chargeable <|.. ElectricCar
+Vehicle <|-- Car
+Car <|-- ElectricCar
 
 @enduml
